@@ -131,14 +131,25 @@ namespace DI
         }
 
         /// <summary>
-        /// Специальная регистрация еще не созданного объекта.
+        /// Специальная регистрация еще не созданного объекта типа Singleton.
         /// </summary>
         /// <typeparam name="T">Тип объекта.</typeparam>
         /// <returns>Сущность в контейнере.</returns>
         /// <remarks>Это специальная регистрация с автоподстановкой данных.</remarks>
-        public DIEntry RegisterType<T>() where T : class
+        public DIEntry RegisterSingletonType<T>() where T : class
         {
             return RegisterFactory(c => (T)c.BuildByConstructor(typeof(T))).AsSingle();
+        }
+
+        /// <summary>
+        /// Специальная регистрация еще не созданного объекта.
+        /// </summary>
+        /// <typeparam name="T">Тип объекта.</typeparam>
+        /// <returns>Сущность в контейнере.</returns>
+        /// <remarks>Тот же метотод, что и RegisterType, но создает каждый раз новый объект.</remarks>
+        public DIEntry RegisterTransient<T>() where T : class
+        {
+            return RegisterFactory(c => (T)c.BuildByConstructor(typeof(T)));
         }
 
         /// <summary>
